@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>李博 · Bo Li | 清华大学</title>
+  <meta name="description" content="李博的个人主页，记录在清华大学的学习、数学竞赛经历、论文与开源贡献。Bo Li at Tsinghua University.">
+  <meta name="author" content="李博 / Bo Li">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const param = new URLSearchParams(location.search).get('lang');
+      let preferred = null, theme = null;
+      try {
+        preferred = localStorage.getItem('bo-li.lang');
+        theme = localStorage.getItem('bo-li.theme');
+      } catch (ignore) {}
+      const lang = (['en','zh'].includes(param) ? param : preferred) === 'en' ? 'en' : 'zh';
+      root.dataset.lang = lang;
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+    }());
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#updates"><span lang="zh-CN">跳至近期动态</span><span lang="en">Skip to news</span></a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.8 14A9.1 9.1 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+    <symbol id="icon-gate" viewBox="0 0 32 24"><path d="M1 21.5h30M3 21V9.5m26 0V21M1.6 9.4h8V6.2h12.8v3.2h8M8.4 6.2 16 2.5l7.6 3.7M9.6 9.4V21M22.4 9.4V21M12 21v-6.7a4 4 0 1 1 8 0V21m-15 0v-6a1.35 1.35 0 1 1 2.7 0v6M24.3 21v-6a1.35 1.35 0 1 1 2.7 0v6M14.3 8.2h3.4"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.4 11.4 0 0 0-3.6 22.2c.56.1.77-.24.77-.55v-2.1c-3.17.69-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.18 1.74 1.18 1.02 1.74 2.67 1.23 3.32.94.1-.73.4-1.23.72-1.51-2.53-.29-5.19-1.27-5.19-5.63 0-1.25.45-2.27 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.79 1.18 1.81 1.18 3.06 0 4.38-2.67 5.34-5.21 5.62.41.35.77 1.05.77 2.12v3.08c0 .31.21.66.78.55A11.4 11.4 0 0 0 12 .9Z"/></symbol>
+    <symbol id="icon-pr" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M5 8v8m14 0v-6a5 5 0 0 0-5-5h-2m3-3-3 3 3 3"/></symbol>
+    <symbol id="icon-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/></symbol>
+  </svg>
+
+  <main class="page">
+    <div class="tools" hidden>
+      <div class="languages" role="group" aria-label="语言 / Language">
+        <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" id="theme" aria-label="切换深色模式">
+        <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+        <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+      </button>
+    </div>
+
+    <!-- Profile. Each language has its own text, and both share the original portrait. -->
+    <header class="profile">
+      <div class="identity">
+        <h1><span lang="zh-CN">李博</span><span lang="en">Bo Li</span></h1>
+        <a class="affiliation" id="university" href="https://www.tsinghua.edu.cn/">
+          <svg class="icon" aria-hidden="true"><use href="#icon-gate"/></svg>
+          <span lang="zh-CN">清华大学</span><span lang="en">Tsinghua University</span>
+        </a>
+      </div>
+      <div class="bio">
+        <p lang="zh-CN">我叫李博，现就读于清华大学。高中时，我代表吉林省参加了中国数学奥林匹克（CMO），获得银牌。</p>
+        <p lang="zh-CN">我也参与开源软件开发。最近，我改进了 <a href="https://github.com/ozkanerbatuhan/whisperkey">WhisperKey</a> 的字幕断句和小屏幕布局，并为 <a href="https://github.com/ohi07/LaTeXuno">LaTeXuno</a> 增加了导入同名图片时的重命名选项。</p>
+        <p lang="en">I’m Bo Li, a student at Tsinghua University. In high school, I represented Jilin Province at the Chinese Mathematical Olympiad (CMO) and won a silver medal.</p>
+        <p lang="en">I also contribute to open source. Recently, I improved subtitle breaks and the small-screen layout in <a href="https://github.com/ozkanerbatuhan/whisperkey">WhisperKey</a> and added an option to rename duplicate images on import in <a href="https://github.com/ohi07/LaTeXuno">LaTeXuno</a>.</p>
+      </div>
+      <nav class="links" aria-label="GitHub">
+        <a rel="me" href="https://github.com/buchardexme-spec"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+        <a href="https://github.com/search?q=author%3Abuchardexme-spec+is%3Apr&amp;type=pullrequests"><svg class="icon" aria-hidden="true"><use href="#icon-pr"/></svg>Pull requests</a>
+        <a href="https://github.com/search?q=author%3Abuchardexme-spec+is%3Aissue&amp;type=issues"><svg class="icon" aria-hidden="true"><use href="#icon-issue"/></svg>Issues</a>
+      </nav>
+      <figure class="portrait">
+        <img src="assets/bo-li.jpg" width="1280" height="1792" alt="李博" fetchpriority="high">
+      </figure>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="近期动态、论文与开源贡献" hidden>
+      <button type="button" id="tab-updates" role="tab" aria-controls="updates" aria-selected="true"><span lang="zh-CN">近期动态</span><span lang="en">News</span></button>
+      <button type="button" id="tab-papers" role="tab" aria-controls="papers" aria-selected="false" tabindex="-1"><span lang="zh-CN">论文</span><span lang="en">Papers</span></button>
+      <button type="button" id="tab-work" role="tab" aria-controls="work" aria-selected="false" tabindex="-1"><span lang="zh-CN">开源贡献</span><span lang="en">Open source</span></button>
+    </div>
+    <section id="updates" class="panel">
+      <h2 class="standalone"><span lang="zh-CN">近期动态</span><span lang="en">News</span></h2>
+      <ol class="timeline milestones">
+        <li>
+          <time datetime="2026-12"><span lang="zh-CN">2026 年 12 月</span><span lang="en">Dec 2026</span></time>
+          <div><span lang="zh-CN">我与合作者将论文 <a href="https://eprint.iacr.org/2026/3006" hreflang="en">Jacobi Signatures</a> 投稿至 <strong>CTP</strong>。</span>
+          <span lang="en">My co-authors and I submitted <a href="https://eprint.iacr.org/2026/3006">Jacobi Signatures</a> to <strong>CTP</strong>.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-08"><span lang="zh-CN">2026 年 8 月</span><span lang="en">Aug 2026</span></time>
+          <div><span lang="zh-CN">进入<a href="https://www.tsinghua.edu.cn/">清华大学</a>学习。</span>
+          <span lang="en">I began my studies at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>.</span></div>
+        </li>
+        <li>
+          <time datetime="2025-11"><span lang="zh-CN">2025 年 11 月</span><span lang="en">Nov 2025</span></time>
+          <div><span lang="zh-CN">代表吉林省参加第 41 届全国中学生数学冬令营（CMO），获得<strong>全国银牌</strong>。</span>
+          <span lang="en">I represented Jilin Province and won a <strong>silver medal</strong> at the 41st Chinese Mathematical Olympiad (CMO).</span></div>
+        </li>
+        <li>
+          <time datetime="2025-10"><span lang="zh-CN">2025 年 10 月</span><span lang="en">Oct 2025</span></time>
+          <div><span lang="zh-CN">在全国高中数学联赛中获得<strong>吉林省第四名</strong>，入选吉林省代表队。</span>
+          <span lang="en">I placed <strong>fourth in Jilin Province</strong> in the National High School Mathematics League and was selected for the provincial team.</span></div>
+        </li>
+      </ol>
+    </section>
+    <section id="papers" class="panel">
+      <h2 class="standalone"><span lang="zh-CN">论文</span><span lang="en">Papers</span></h2>
+      <article class="paper">
+        <div class="paper-year">2026</div>
+        <div class="citation">
+          <h3><a href="https://eprint.iacr.org/2026/3006" hreflang="en">Jacobi Signatures: Certified Chosen-Offset One-Wayness and Random-Offset Collision Resistance</a></h3>
+          <p class="authors">Jinrui Sha, <strong>Bo Li</strong>, Hongrui Cui, Haolin Liu</p>
+          <p class="venue"><span lang="zh-CN">2026 年 12 月投稿至 CTP</span><span lang="en">Submitted to CTP in December 2026</span></p>
+          <div class="paper-links">
+            <a href="https://eprint.iacr.org/2026/3006" hreflang="en"><span lang="zh-CN">预印本</span><span lang="en">Preprint</span> · ePrint 2026/3006<svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="work" class="panel">
+      <h2 class="standalone"><span lang="zh-CN">开源贡献</span><span lang="en">Open source</span></h2>
+      <details class="activity">
+        <summary><span lang="zh-CN">开源动态</span><span lang="en">Recent activity</span></summary>
+        <ol class="timeline">
+        <li>
+          <time datetime="2026-12-30">2026.12.30</time>
+          <div><span lang="zh-CN">向 <a href="https://github.com/apache/echarts/issues/22147">Apache ECharts</a> 报告了一个图例反选问题，并提供了可复现的示例。</span>
+          <span lang="en">I reported a <a href="https://github.com/apache/echarts/issues/22147">legend inversion bug in Apache ECharts</a> with a runnable example.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-30">2026.12.30</time>
+          <div><span lang="zh-CN"><a href="https://github.com/ohi07/LaTeXuno/pull/23">LaTeXuno</a> 合并了我的改动。导入同名图片时，可以换个文件名，保留原图。</span>
+          <span lang="en"><a href="https://github.com/ohi07/LaTeXuno/pull/23">LaTeXuno</a> merged my change to suggest a new filename when an imported figure already exists.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-30">2026.12.30</time>
+          <div><span lang="zh-CN">我的<a href="https://github.com/ozkanerbatuhan/whisperkey/pull/421">小屏幕适配改动</a>已合入 WhisperKey。滚动设置表单时，「保存」和「关闭」始终可见。</span>
+          <span lang="en">WhisperKey merged my <a href="https://github.com/ozkanerbatuhan/whisperkey/pull/421">small-screen layout fix</a>. Save and Close stay visible while the settings form scrolls.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-30">2026.12.30</time>
+          <div><span lang="zh-CN"><a href="https://github.com/elecnix/lifedraft/pull/907">Lifedraft</a> 修复了异常 Unicode 输入导致的导出问题，我因提供诊断和复现被列为共同作者。</span>
+          <span lang="en"><a href="https://github.com/elecnix/lifedraft/pull/907">Lifedraft</a> credited me as a co-author for diagnosing and reproducing a Unicode export failure.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-29">2026.12.29</time>
+          <div><span lang="zh-CN"><a href="https://github.com/ozkanerbatuhan/whisperkey/pull/399">WhisperKey</a> 合并了我的字幕断句修复，避免在 “Dr.” 和 “p.m.” 等缩写后误断句。</span>
+          <span lang="en"><a href="https://github.com/ozkanerbatuhan/whisperkey/pull/399">WhisperKey</a> merged my fix for subtitle breaks after abbreviations such as “Dr.” and “p.m.”</span></div>
+        </li>
+        </ol>
+      </details>
+      <div class="projects">
+        <article>
+          <img src="assets/whisper.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/ozkanerbatuhan/whisperkey">WhisperKey</a></h3>
+            <p lang="zh-CN">为语音转写工具修复英文字幕中的误断句。在较小的屏幕上，设置页会跟随键盘焦点滚动，并始终保留保存和关闭按钮。</p>
+            <p lang="en">I fixed subtitle breaks around abbreviations and ordinals. On small screens, the settings form now follows keyboard focus and keeps its action buttons visible.</p>
+            <div class="sources"><a href="https://github.com/ozkanerbatuhan/whisperkey/pull/399"><span lang="zh-CN">字幕断句</span><span lang="en">Subtitles</span> #399</a><a href="https://github.com/ozkanerbatuhan/whisperkey/pull/421"><span lang="zh-CN">窗口布局</span><span lang="en">Layout</span> #421</a></div>
+          </div>
+        </article>
+        <article>
+          <img src="assets/figure.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/ohi07/LaTeXuno">LaTeXuno</a></h3>
+            <p lang="zh-CN">导入同名插图时，编辑器会建议一个可用的新文件名。取消操作不会改动文稿。即使另一张图片抢先占用了新名字，原文件也会保留。</p>
+            <p lang="en">The editor suggests a free filename for duplicate figures. Cancelling leaves the document untouched, and the original stays safe even if another import takes the suggested name.</p>
+            <div class="sources"><a href="https://github.com/ohi07/LaTeXuno/pull/23"><span lang="zh-CN">已合并</span><span lang="en">Merged</span> #23</a></div>
+          </div>
+        </article>
+        <article>
+          <img src="assets/plot.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/apache/echarts">Apache ECharts</a></h3>
+            <p lang="zh-CN">为有缺失值的折线图提交了采样修复，避免缩放后选中范围外的数据点。另外，复现并报告了图例反选遇到特殊系列名称时报错的问题。</p>
+            <p lang="en">I proposed a sampling fix to keep points inside the zoomed range when a line has gaps. I also reported a legend inversion error triggered by a particular series name.</p>
+            <div class="sources"><a href="https://github.com/apache/echarts/pull/22142">PR #22142</a><a href="https://github.com/apache/echarts/issues/22147">Issue #22147</a></div>
+          </div>
+        </article>
+        <article>
+          <img src="assets/unicode.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/elecnix/lifedraft">Lifedraft</a></h3>
+            <p lang="zh-CN">我复现了不完整的 Unicode 字符导致报告只写出一部分的问题。维护者用显式栈实现了输入检查，在合并的提交中为我联合署名。</p>
+            <p lang="en">I reproduced a partial export caused by an unpaired Unicode surrogate. The maintainer implemented an iterative input check and credited me as a co-author.</p>
+            <div class="sources"><a href="https://github.com/elecnix/lifedraft/pull/906"><span lang="zh-CN">问题复现</span><span lang="en">Reproduction</span> #906</a><a href="https://github.com/elecnix/lifedraft/commit/75f962bb1ce229f72036a77d553c75f1e33a6f0c"><span lang="zh-CN">联合署名</span><span lang="en">Co-authored commit</span> ↗</a></div>
+          </div>
+        </article>
+      </div>
+      <a class="see-all" href="https://github.com/search?q=author%3Abuchardexme-spec+is%3Apr&amp;type=pullrequests"><span lang="zh-CN">查看全部 Pull Requests</span><span lang="en">All pull requests</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+    </section>
+    <footer>
+      <span>© 2026 <span lang="zh-CN">李博</span><span lang="en">Bo Li</span></span>
+      <span class="modified"><span lang="zh-CN">最后更新于 2026 年 12 月</span><span lang="en">Updated December 2026</span></span>
+      <a class="to-top" href="#top" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+    </footer>
+  </main>
+</body>
+</html>
