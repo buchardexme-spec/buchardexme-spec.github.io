@@ -124,12 +124,27 @@
     <section id="work" class="panel">
       <h2 class="standalone"><span lang="zh-CN">开源贡献</span><span lang="en">Open source</span></h2>
       <details class="activity">
-        <summary><span lang="zh-CN">开源动态</span><span lang="en">Recent activity</span></summary>
+        <summary><span lang="zh-CN">开源动态 · 更新至 2027 年 1 月 1 日</span><span lang="en">Recent activity · Jan 1, 2027</span></summary>
         <ol class="timeline">
         <li>
-          <time datetime="2026-12-30">2026.12.30</time>
-          <div><span lang="zh-CN">向 <a href="https://github.com/apache/echarts/issues/22147">Apache ECharts</a> 报告了一个图例反选问题，并提供了可复现的示例。</span>
-          <span lang="en">I reported a <a href="https://github.com/apache/echarts/issues/22147">legend inversion bug in Apache ECharts</a> with a runnable example.</span></div>
+          <time datetime="2027-01-01">2027.01.01</time>
+          <div><span lang="zh-CN">我在 <a href="https://github.com/go-playground/validator/pull/1816">validator #1816</a> 中补充了<a href="https://github.com/go-playground/validator/pull/1816#issuecomment-8278518670">双字段测试结果</a>，验证收货地址和账单地址的错误路径互不影响。</span>
+          <span lang="en">I shared <a href="https://github.com/go-playground/validator/pull/1816#issuecomment-8278518670">results from a two-field test</a> on <a href="https://github.com/go-playground/validator/pull/1816">validator #1816</a>. Shipping and billing errors kept separate paths.</span></div>
+        </li>
+        <li>
+          <time datetime="2027-01-01">2027.01.01</time>
+          <div><span lang="zh-CN">我为 <a href="https://github.com/chartjs/Chart.js/pull/12887">Chart.js</a> 提交的环形图悬停修复<a href="https://github.com/chartjs/Chart.js/pull/12887#pullrequestreview-6581738154">通过了代码评审</a>。</span>
+          <span lang="en">My <a href="https://github.com/chartjs/Chart.js/pull/12887">Chart.js fix for doughnut chart tooltips</a> was <a href="https://github.com/chartjs/Chart.js/pull/12887#pullrequestreview-6581738154">approved in review</a>.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-31">2026.12.31</time>
+          <div><span lang="zh-CN">Apache ECharts 合入了 <a href="https://github.com/apache/echarts/pull/22150">Arbab1308 的修复</a>，解决了我报告的<a href="https://github.com/apache/echarts/issues/22147">图例反选报错</a>。</span>
+          <span lang="en">Apache ECharts merged <a href="https://github.com/apache/echarts/pull/22150">Arbab1308’s fix</a> for the <a href="https://github.com/apache/echarts/issues/22147">legend selection bug I reported</a>.</span></div>
+        </li>
+        <li>
+          <time datetime="2026-12-31">2026.12.31</time>
+          <div><span lang="zh-CN">我在 Pino 中复现了<a href="https://github.com/pinojs/pino/issues/2599">嵌套日志器丢失父级序列化规则的问题</a>。项目已合入 <a href="https://github.com/pinojs/pino/pull/2600">Uni-Creator 的修复</a>。</span>
+          <span lang="en">I reported how <a href="https://github.com/pinojs/pino/issues/2599">nested Pino loggers could lose a parent’s serializer</a>. Pino merged <a href="https://github.com/pinojs/pino/pull/2600">Uni-Creator’s fix</a>.</span></div>
         </li>
         <li>
           <time datetime="2026-12-30">2026.12.30</time>
@@ -155,6 +170,30 @@
       </details>
       <div class="projects">
         <article>
+          <img src="assets/doughnut.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/chartjs/Chart.js">Chart.js</a></h3>
+            <p lang="zh-CN">环形图出现图例后，圆心偏移，鼠标下的扇区也可能改变。我提交的修复根据动画结束时的圆心和角度选取扇区，让提示框显示正确的数据。</p>
+            <p lang="en">When a legend shifts a doughnut chart, a different slice can move under a stationary pointer. My patch uses the final center and angles together to pick the right slice for the tooltip.</p>
+            <div class="sources"><a href="https://github.com/chartjs/Chart.js/pull/12887">PR #12887</a><a href="https://github.com/chartjs/Chart.js/pull/12887#pullrequestreview-6581738154"><span lang="zh-CN">已通过评审</span><span lang="en">Approved in review</span></a></div>
+          </div>
+        </article>
+        <article>
+          <img src="assets/field-paths.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/go-playground/validator">go-playground/<wbr>validator</a></h3>
+            <p lang="zh-CN">收货地址和账单地址共用一组校验错误时，添加前缀会改写原始字段路径。我提交的方案为每个地址复制一份错误，再给副本添加各自的前缀。</p>
+            <p lang="en">Reusing the same validation errors for shipping and billing can overwrite the original field paths. I proposed adding each prefix to a copy so both addresses keep their own errors.</p>
+            <div class="sources"><a href="https://github.com/go-playground/validator/pull/1816">PR #1816</a><a href="https://github.com/go-playground/validator/pull/1816#issuecomment-8278518670"><span lang="zh-CN">双字段测试结果</span><span lang="en">Two-field test results</span></a></div>
+          </div>
+        </article>
+        <article>
+          <img src="assets/plot.svg" width="180" height="110" alt="">
+          <div><h3><a href="https://github.com/apache/echarts">Apache ECharts</a></h3>
+            <p lang="zh-CN">我为含缺失值的折线图提交了采样修复，避免缩放时选取窗口外的数据点。我还报告了系列名为 <code>hasOwnProperty</code> 时图例反选报错的问题，社区已合入相应修复。</p>
+            <p lang="en">I proposed keeping samples within the zoomed range when a line has gaps. I also reported a crash when inverting the legend selection for a series named <code>hasOwnProperty</code>. The project merged a community fix.</p>
+            <div class="sources"><a href="https://github.com/apache/echarts/pull/22142"><span lang="zh-CN">采样提案</span><span lang="en">Sampling PR</span> #22142</a><a href="https://github.com/apache/echarts/issues/22147">Issue #22147</a><a href="https://github.com/apache/echarts/pull/22150"><span lang="zh-CN">社区修复</span><span lang="en">Community fix</span> #22150</a></div>
+          </div>
+        </article>
+        <article>
           <img src="assets/whisper.svg" width="180" height="110" alt="">
           <div><h3><a href="https://github.com/ozkanerbatuhan/whisperkey">WhisperKey</a></h3>
             <p lang="zh-CN">为语音转写工具修复英文字幕中的误断句。在较小的屏幕上，设置页会跟随键盘焦点滚动，并始终保留保存和关闭按钮。</p>
@@ -168,14 +207,6 @@
             <p lang="zh-CN">导入同名插图时，编辑器会建议一个可用的新文件名。取消操作不会改动文稿。即使另一张图片抢先占用了新名字，原文件也会保留。</p>
             <p lang="en">The editor suggests a free filename for duplicate figures. Cancelling leaves the document untouched, and the original stays safe even if another import takes the suggested name.</p>
             <div class="sources"><a href="https://github.com/ohi07/LaTeXuno/pull/23"><span lang="zh-CN">已合并</span><span lang="en">Merged</span> #23</a></div>
-          </div>
-        </article>
-        <article>
-          <img src="assets/plot.svg" width="180" height="110" alt="">
-          <div><h3><a href="https://github.com/apache/echarts">Apache ECharts</a></h3>
-            <p lang="zh-CN">为有缺失值的折线图提交了采样修复，避免缩放后选中范围外的数据点。另外，复现并报告了图例反选遇到特殊系列名称时报错的问题。</p>
-            <p lang="en">I proposed a sampling fix to keep points inside the zoomed range when a line has gaps. I also reported a legend inversion error triggered by a particular series name.</p>
-            <div class="sources"><a href="https://github.com/apache/echarts/pull/22142">PR #22142</a><a href="https://github.com/apache/echarts/issues/22147">Issue #22147</a></div>
           </div>
         </article>
         <article>
